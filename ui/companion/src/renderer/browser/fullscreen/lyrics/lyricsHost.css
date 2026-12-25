@@ -1,0 +1,10 @@
+/* The host keeps its footprint while the expanded lyrics panel floats above it. */
+.fullscreen-newtab .amb-in { --pr-strip-h: max(40px, 3.05cqw); --lyrics-morph: .52s var(--spring); }
+.fullscreen-newtab .amb-in > [data-w=media][data-lyrics-host] { overflow: visible; z-index: 2; }
+.fullscreen-newtab .amb-in > .wd[data-lyrics-morph] { transition: box-shadow .6s var(--spring), background .6s var(--spring), height var(--lyrics-morph), margin-top var(--lyrics-morph), margin-bottom var(--lyrics-morph); }
+.fullscreen-newtab .amb-in > [data-w=promises]:is([data-strip], [data-lyrics-morph]) { overflow: hidden; }
+.fullscreen-newtab .amb-in > [data-w=promises][data-strip] .grip { display: none; }
+/* Use a filter to hide covered tiles: the entrance animation holds opacity at 1. Restore them below the
+   panel as it closes. */
+.fullscreen-newtab .amb-in > [data-under-lyrics] { filter: opacity(0); visibility: hidden; pointer-events: none; transition: filter .3s var(--spring), visibility 0s .3s; }
+@media (prefers-reduced-motion: reduce) { .fullscreen-newtab .amb-in > [data-under-lyrics] { transition: none; } }

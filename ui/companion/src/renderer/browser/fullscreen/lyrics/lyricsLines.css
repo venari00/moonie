@@ -1,0 +1,496 @@
+
+.fullscreen-newtab .ll {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: inherit;
+  color: var(--t1);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.fullscreen-newtab .ll *,
+.fullscreen-newtab .ll *::before,
+.fullscreen-newtab .ll *::after {
+  box-sizing: border-box;
+}
+
+.fullscreen-newtab .ll .ll-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 260ms ease-out;
+  will-change: opacity;
+}
+
+.fullscreen-newtab .ll .ll-stage[data-fade="out"] {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.fullscreen-newtab .ll .ll-stage[data-fade="enter"] {
+  opacity: 0;
+  transition: none;
+}
+
+
+.fullscreen-newtab .ll .ll-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  /* Fade the top and bottom 12%. End the bottom fade 14px above the edge so text clears the seek row. */
+  --ll-fade-end: calc(100% - 14px);
+  --ll-fade-start: calc(var(--ll-fade-end) - 12%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 var(--ll-fade-start),
+    rgba(0, 0, 0, .62) calc(var(--ll-fade-start) + 3%),
+    rgba(0, 0, 0, .28) calc(var(--ll-fade-start) + 6%),
+    rgba(0, 0, 0, .08) calc(var(--ll-fade-start) + 9%),
+    transparent var(--ll-fade-end)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 var(--ll-fade-start),
+    rgba(0, 0, 0, .62) calc(var(--ll-fade-start) + 3%),
+    rgba(0, 0, 0, .28) calc(var(--ll-fade-start) + 6%),
+    rgba(0, 0, 0, .08) calc(var(--ll-fade-start) + 9%),
+    transparent var(--ll-fade-end)
+  );
+}
+
+.fullscreen-newtab .ll .ll-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.46em;
+  padding: 0 22px;
+  font-size: clamp(18px, 1.55cqw, 28px);
+  transform: translate3d(0, 0, 0);
+  /* LyricsLines drives scrolling with a spring. A CSS transition would apply a second easing curve. */
+  will-change: transform;
+}
+
+.fullscreen-newtab .ll .ll-track.ll-no-transition {
+  transition: none !important;
+}
+
+
+.fullscreen-newtab .ll .ll-line {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: calc(100% + 0.84em);
+  margin: 0 -0.42em;
+  padding: 0.22em 0.42em;
+  border-radius: 10px;
+  text-align: left;
+  background-color: transparent;
+  cursor: default;
+  transition: background-color 180ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fullscreen-newtab .ll .ll-line-text {
+  display: block;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: #ffffff;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+
+  opacity: var(--ll-op, 0.30);
+  filter: blur(var(--ll-blur, 3.5px));
+  transform: scale(var(--ll-scale, 0.98));
+  transform-origin: left center;
+
+  transition:
+    opacity 420ms var(--spring),
+    filter 420ms var(--spring),
+    transform 420ms var(--spring);
+  will-change: transform, opacity, filter;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="0"] {
+  --ll-op: 1;
+  --ll-blur: 0px;
+  --ll-scale: 1;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="1"] {
+  --ll-op: 0.55;
+  --ll-blur: 1.2px;
+  --ll-scale: 0.98;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="2"] {
+  --ll-op: 0.40;
+  --ll-blur: 2.4px;
+  --ll-scale: 0.98;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="3+"] {
+  --ll-op: 0.30;
+  --ll-blur: 3.5px;
+  --ll-scale: 0.98;
+}
+
+.fullscreen-newtab .ll .ll-line[data-past="true"] {
+  --ll-op: 0.28;
+  --ll-scale: 0.98;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="-1"] {
+  --ll-blur: 1.2px;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="-2"] {
+  --ll-blur: 2.4px;
+}
+
+.fullscreen-newtab .ll .ll-line[data-dist="-3+"] {
+  --ll-blur: 3.5px;
+}
+
+.fullscreen-newtab .ll[data-user-scroll="true"] .ll-line {
+  --ll-op: 0.60;
+  --ll-blur: 0px;
+}
+
+.fullscreen-newtab .ll[data-user-scroll="true"] .ll-line-text {
+  transition:
+    opacity 220ms ease-out,
+    filter 220ms ease-out,
+    transform 220ms ease-out;
+}
+
+.fullscreen-newtab .ll .ll-line[data-seekable="true"] {
+  cursor: pointer;
+}
+
+.fullscreen-newtab .ll .ll-line[data-seekable="true"]:hover,
+.fullscreen-newtab .ll .ll-line[data-seekable="true"][data-hover="true"] {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.fullscreen-newtab .ll .ll-line[data-seekable="true"]:hover .ll-line-text,
+.fullscreen-newtab .ll .ll-line[data-seekable="true"][data-hover="true"] .ll-line-text {
+  opacity: min(1, calc(var(--ll-op, 0.30) + 0.15));
+}
+
+.fullscreen-newtab .ll .ll-line[data-seekable="true"]:active {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.fullscreen-newtab .ll .ll-line[data-seekable="true"]:focus-visible {
+  outline: 1.5px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 2px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+
+.fullscreen-newtab .ll .ll-gap {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  height: 1.65em;
+  padding: 0.22em 0;
+  opacity: 0;
+  transform: scale(0.86);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    opacity 360ms var(--spring),
+    transform 360ms var(--spring);
+  will-change: opacity, transform;
+}
+
+.fullscreen-newtab .ll .ll-gap[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fullscreen-newtab .ll .ll-dot {
+  display: block;
+  width: 0.52em;
+  height: 0.52em;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: var(--ll-dot-op, 0.24);
+  transform: scale(1);
+  will-change: transform, opacity;
+}
+
+.fullscreen-newtab .ll .ll-gap[data-active="true"] .ll-dot {
+  animation: ll-dot-breathe 1.8s ease-in-out infinite;
+}
+
+.fullscreen-newtab .ll .ll-gap[data-active="true"] .ll-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.fullscreen-newtab .ll .ll-gap[data-active="true"] .ll-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.fullscreen-newtab .ll .ll-gap[data-active="true"] .ll-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes ll-dot-breathe {
+  0%,
+  100% {
+    transform: scale(0.90);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+
+.fullscreen-newtab .ll .ll-plain-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.fullscreen-newtab .ll .ll-plain-note {
+  flex: none;
+  padding: 12px 22px 6px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  /* Against the brightest cover, --t1 at .76 measured about 5.0:1. The other text colors measured about
+     2.7:1 (--t3) and 4.3:1 (--t2). */
+  color: var(--t1);
+  opacity: .76;
+  text-align: left;
+}
+
+.fullscreen-newtab .ll .ll-plain-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 26px 22px 48px;
+  user-select: text;
+  scrollbar-width: none;
+  /* Match the synced viewport's 14px clearance above the seek row. */
+  --ll-fade-end: calc(100% - 14px);
+  --ll-fade-start: calc(var(--ll-fade-end) - 12%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 4%,
+    #000 var(--ll-fade-start),
+    rgba(0, 0, 0, .62) calc(var(--ll-fade-start) + 3%),
+    rgba(0, 0, 0, .28) calc(var(--ll-fade-start) + 6%),
+    rgba(0, 0, 0, .08) calc(var(--ll-fade-start) + 9%),
+    transparent var(--ll-fade-end)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 4%,
+    #000 var(--ll-fade-start),
+    rgba(0, 0, 0, .62) calc(var(--ll-fade-start) + 3%),
+    rgba(0, 0, 0, .28) calc(var(--ll-fade-start) + 6%),
+    rgba(0, 0, 0, .08) calc(var(--ll-fade-start) + 9%),
+    transparent var(--ll-fade-end)
+  );
+}
+
+.fullscreen-newtab .ll .ll-plain-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.fullscreen-newtab .ll .ll-plain-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  font-size: clamp(18px, 1.55cqw, 28px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.fullscreen-newtab .ll .ll-plain-line {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.fullscreen-newtab .ll .ll-plain-break {
+  height: 0.45em;
+}
+
+
+.fullscreen-newtab .ll .ll-skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9em;
+  width: 100%;
+  height: 100%;
+  padding: 0 22px;
+  font-size: clamp(18px, 1.55cqw, 28px);
+}
+
+.fullscreen-newtab .ll .ll-skel-bar {
+  height: 1.08em;
+  border-radius: 8px;
+  background-color: #ffffff;
+  opacity: 0.08;
+  animation: ll-shimmer 1.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.fullscreen-newtab .ll .ll-skel-bar:nth-child(1) {
+  width: 76%;
+  animation-delay: 0s;
+}
+
+.fullscreen-newtab .ll .ll-skel-bar:nth-child(2) {
+  width: 92%;
+  animation-delay: 0.16s;
+}
+
+.fullscreen-newtab .ll .ll-skel-bar:nth-child(3) {
+  width: 64%;
+  animation-delay: 0.32s;
+}
+
+.fullscreen-newtab .ll .ll-skel-bar:nth-child(4) {
+  width: 48%;
+  animation-delay: 0.48s;
+}
+
+@keyframes ll-shimmer {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.14;
+  }
+}
+
+
+.fullscreen-newtab .ll .ll-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 24px 28px;
+  text-align: center;
+}
+
+.fullscreen-newtab .ll .ll-status-t2 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--t2);
+}
+
+.fullscreen-newtab .ll .ll-status-t3 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--t3);
+}
+
+.fullscreen-newtab .ll .ll-retry {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--t1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+
+.fullscreen-newtab .ll .ll-retry:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  text-decoration-color: rgba(255, 255, 255, 0.9);
+}
+
+.fullscreen-newtab .ll .ll-retry:focus-visible {
+  outline: 1.5px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 2px;
+}
+
+
+.fullscreen-newtab .ll[data-reduced="true"] .ll-stage,
+.fullscreen-newtab .ll[data-reduced="true"] .ll-track,
+.fullscreen-newtab .ll[data-reduced="true"] .ll-line,
+.fullscreen-newtab .ll[data-reduced="true"] .ll-line-text,
+.fullscreen-newtab .ll[data-reduced="true"] .ll-gap,
+.fullscreen-newtab .ll[data-reduced="true"] .ll-retry {
+  transition: none !important;
+}
+
+.fullscreen-newtab .ll[data-reduced="true"] .ll-dot {
+  animation: none !important;
+  transform: scale(1) !important;
+}
+
+.fullscreen-newtab .ll[data-reduced="true"] .ll-skel-bar {
+  animation: none !important;
+  opacity: 0.11;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-newtab .ll .ll-stage,
+  .fullscreen-newtab .ll .ll-track,
+  .fullscreen-newtab .ll .ll-line,
+  .fullscreen-newtab .ll .ll-line-text,
+  .fullscreen-newtab .ll .ll-gap,
+  .fullscreen-newtab .ll .ll-retry {
+    transition: none !important;
+  }
+
+  .fullscreen-newtab .ll .ll-dot {
+    animation: none !important;
+    transform: scale(1) !important;
+  }
+
+  .fullscreen-newtab .ll .ll-skel-bar {
+    animation: none !important;
+    opacity: 0.11;
+  }
+}

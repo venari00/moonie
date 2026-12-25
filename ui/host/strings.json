@@ -1,0 +1,23 @@
+{
+  "en-US": {
+    "genreLookup": "Online genres (Apple)", "genreNotice": "Sends song title and artist to Apple.",
+    "settings": "Settings", "dictation": "Dictation", "interactions": "Interactions", "sassiness": "Sassiness", "media": "Media dock",
+    "local": "Local", "key": "API key", "shortcut": "Shortcut", "taken": "In use", "refused": "Check the key", "startup": "Start with Windows", "quit": "Quit",
+    "error-key": "Check the API key", "error-missing": "No local model", "error-model": "The local model cannot be used",
+    "error-quota": "The service refused: limit reached", "error-network": "No connection", "error-microphone": "No microphone"
+  },
+  "es-ES": {
+    "genreLookup": "Géneros en línea (Apple)", "genreNotice": "Envía el título y el artista a Apple.",
+    "settings": "Ajustes", "dictation": "Dictado", "interactions": "Interacciones", "sassiness": "Descaro", "media": "Panel multimedia",
+    "local": "Local", "key": "Clave API", "shortcut": "Atajo", "taken": "En uso", "refused": "Revisa la clave", "startup": "Iniciar con Windows", "quit": "Salir",
+    "error-key": "Revisa la clave API", "error-missing": "No hay modelo local", "error-model": "No se puede usar el modelo local",
+    "error-quota": "El servicio rechazó: límite alcanzado", "error-network": "Sin conexión", "error-microphone": "Sin micrófono"
+  },
+  "ru-RU": {
+    "genreLookup": "Жанры онлайн (Apple)", "genreNotice": "Название песни и исполнитель передаются Apple.",
+    "settings": "Настройки", "dictation": "Диктовка", "interactions": "Реплики", "sassiness": "Дерзость", "media": "Медиапанель",
+    "local": "Локально", "key": "API-ключ", "shortcut": "Клавиши", "taken": "Занято", "refused": "Проверьте ключ", "startup": "Запускать с Windows", "quit": "Выход",
+    "error-key": "Проверьте API-ключ", "error-missing": "Нет локальной модели", "error-model": "Локальная модель не работает",
+    "error-quota": "Лимит сервиса исчерпан", "error-network": "Нет соединения", "error-microphone": "Нет микрофона"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en" data-motion="smooth"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--text,#fff);font:13px 'Segoe UI',sans-serif;user-select:none}
+#dock{position:absolute;inset:0}
+#panel{position:absolute;right:4px;top:11px;height:54px;width:38px;border:1px solid transparent;border-radius:28px;background:transparent;overflow:hidden;transition:width 260ms cubic-bezier(.16,1,.3,1),background 180ms,border-color 180ms}
+.expanded #panel{width:296px;border-color:var(--assistant-icon-color,#d599a7);background:var(--surface,#160d10)}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;outline-offset:-3px}button:focus-visible{outline:2px solid var(--assistant-icon-color,#d599a7)}button:disabled{cursor:default}
+/* The mark stays fixed while the panel fades or moves. */
+#mark{position:absolute;z-index:2;right:7px;top:22px;width:32px;height:32px;padding:0;display:grid;place-items:center;color:var(--assistant-icon-color,#f09cae);background:transparent;border-radius:0}
+.brand{display:block;width:28px;height:28px;overflow:visible}.brand rect,.brand path{fill:currentColor;stroke:none}
+[data-active=true] .brand rect,[data-active=true] .brand-wave path{animation-name:stripe-sweep;animation-duration:2800ms;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.brand-wave path{transform-origin:0 14px;transform:scaleY(var(--bar-1,1));transition:transform 100ms ease-out;animation-delay:200ms}
+.brand-wave path:nth-child(2){transform:scaleY(var(--bar-2,1));animation-delay:400ms}.brand-wave path:nth-child(3){transform:scaleY(var(--bar-3,1));animation-delay:600ms}.brand-wave path:nth-child(4){transform:scaleY(var(--bar-4,1));animation-delay:800ms}
+.brand-wave{transform-origin:18px 14px}[data-active=true] .brand-wave{animation:stripe-breathe 2800ms ease-in-out infinite}
+@keyframes stripe-sweep{0%,4%,26%,100%{fill:var(--assistant-icon-color,#f09cae)}14%,18%{fill:var(--text,#fff)}}
+@keyframes stripe-breathe{0%,50%,100%{transform:scaleY(1)}22%{transform:scaleY(.94)}}
+[data-state=recording] .brand-wave{animation:none}
+[data-visible=false] .brand-wave,[data-visible=false] .brand-wave path,[data-visible=false] .brand rect{animation-play-state:paused}
+.contents{position:absolute;right:43px;top:5px;width:244px;height:42px;display:flex;align-items:center;gap:4px;opacity:0;pointer-events:none;transition:opacity 140ms}
+.expanded .contents{opacity:1;pointer-events:auto}
+#action{display:flex;align-items:center;flex:1;min-width:0;height:40px;padding:0 5px;text-align:left;border-radius:6px}.copy{min-width:0;flex:1}#label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#shortcut{display:block;font-size:10px;color:var(--text-secondary,#bcaeb2);margin-top:2px}
+#next,#copy,#cancel{display:none;flex-shrink:0;width:26px;height:28px;padding:4px;border-radius:5px;color:var(--text-secondary,#c9b5ba)}#next:hover,#copy:hover,#cancel:hover{background:var(--surface2,#50212b);color:var(--text,#fff)}#next svg,#copy svg,#cancel svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+[data-state=recording] #cancel,[data-state=processing] #cancel,[data-state=arming] #cancel{display:block}
+[data-state=recovery] #copy,[data-state=recovery] #next:not([hidden]){display:block}
+[data-state=recovery] #next{display:none}
+[data-state=recovery].expanded #panel{width:296px}
+#shortcut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-state=recovery] #copy{display:none;width:34px;height:34px;padding:7px;color:var(--text,#fff)}
+[data-state=recovery].expanded #copy{display:block}
+html[data-motion=reduced] *,html[data-motion=reduced] *::before{animation:none!important;transition:none!important}
+</style></head><body><div id="dock" data-state="idle"><div id="panel"><div class="contents"><button id="action" aria-label="Dictate"><span class="copy"><span id="label">Dictate</span><span id="shortcut">Alt + D</span></span></button><button id="next" aria-label="Next pending transcript" hidden><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button id="copy" aria-label="Copy text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button><button id="cancel" aria-label="Cancel"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div></div><button id="mark" aria-label="Dictate"><svg class="brand" viewBox="0 0 28 28" aria-hidden="true"><rect x="3.6" y="6" width="3.6" height="3.6" rx=".55"/><rect x="3.6" y="12.2" width="3.6" height="3.6" rx=".55"/><rect x="3.6" y="18.4" width="3.6" height="3.6" rx=".55"/><g class="brand-wave"><path d="M12 6 L14 7.2 V20.8 L12 22 Z"/><path d="M16 8.4 L18 9.6 V18.4 L16 19.6 Z"/><path d="M20 10.8 L22 12 V16 L20 17.2 Z"/><path d="M24 13.2 L25.3 14 L24 14.8 Z"/></g></svg></button></div></body></html>

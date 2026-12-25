@@ -1,0 +1,21 @@
+:host([data-on-demand]) #panel {
+  inset:0;width:100%!important;height:100%;border-radius:18px;
+  background:var(--surface,#20181f)!important;color:var(--text,#fff);
+  border:1px solid color-mix(in srgb,var(--text,#fff) 16%,transparent)!important;
+  box-shadow:inset 0 1px 0 #ffffff0b,0 5px 14px #14061326;
+}
+:host([data-on-demand]) .contents{inset:6px 9px 6px 10px;width:auto;height:auto}
+:host([data-on-demand]) #shortcut{font-size:11.5px;line-height:15px;overflow:hidden;text-overflow:ellipsis}
+:host([data-on-demand]) #action{padding:0 5px;height:100%}
+:host([data-on-demand]) #label{font-size:13px;line-height:17px}
+:host([data-on-demand]) #cancel,:host([data-on-demand]) #copy{width:32px;height:32px;padding:7px;border-radius:12px}
+:host([data-on-demand]) #action:enabled:hover{background:#ffffff0b}
+:host([data-on-demand]) #dock[data-state=error] #label,
+:host([data-on-demand]) #dock[data-state=recovery] #shortcut,
+:host([data-on-demand]) #dock[data-state=recording] #shortcut[title]:not([title=""]){
+  display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow-wrap:anywhere;
+}
+:host([data-on-demand]) #dock[data-state=recording] #action{align-items:center}
+:host([data-on-demand]) #dock .contents{transition:none}
+:host([data-on-demand]) #dock [aria-label]:focus-visible{outline-offset:-1px}

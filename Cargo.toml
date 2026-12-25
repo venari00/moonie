@@ -1,0 +1,51 @@
+[package]
+name = "moonie"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Moonie, her media dock and dictation, over every Windows app"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+base64 = "=0.22.1"
+webview2-com = "=0.39.1"
+windows-core = "=0.62.2"
+# Dictation, with the versions Moonie ships.
+native-tls = "=0.2.18"
+tokio-native-tls = "=0.3.1"
+cpal = { version = "=0.18.2", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+sha2 = "=0.10.9"
+tokio = { version = "=1.54.2", features = ["rt", "net", "time", "sync", "macros"] }
+tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["connect", "native-tls"] }
+transcribe-cpp = { version = "=0.6.0", default-features = false }
+zeroize = "=1.9.2"
+
+[dependencies.windows]
+version = "=0.62.2"
+features = [
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Graphics_DirectComposition", "Win32_Graphics_Dxgi",
+  "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Win32_System_Power", "Win32_System_SystemInformation", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Ole",
+  "Win32_System_StationsAndDesktops", "Win32_System_Diagnostics_ToolHelp", "Win32_System_WinRT", "Win32_System_Registry", "Win32_System_Variant",
+  "Win32_Networking_WinHttp", "Win32_Media_Audio", "Win32_Storage_EnhancedStorage", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx",
+  "Win32_Graphics_Imaging", "Win32_Security", "Win32_Security_Cryptography", "Win32_Globalization",
+  "Media_Control", "Storage_Streams", "Foundation", "Foundation_Collections",
+  "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_Accessibility",
+]
+
+[build-dependencies]
+serde_json = "1.0"
+
+# Reading the 731 MB model's digest must not take a minute in a test build.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

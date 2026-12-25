@@ -1,0 +1,477 @@
+
+/* A collapsed panel must not change the player's layout. */
+.fullscreen-newtab [data-w=media] .lp { display: contents; }
+
+.fullscreen-newtab [data-w=media][data-lyrics-host]:has(> .lp[data-has-glyph]:not([data-open]):not([data-collapsing])) {
+  column-gap: .56cqw;
+}
+.fullscreen-newtab [data-w=media][data-lyrics-host] .lp[data-has-glyph]:not([data-open]):not([data-collapsing]) > .np-lyrics {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  margin-inline-end: -.38cqw;
+}
+.fullscreen-newtab [data-w=media][data-lyrics-host] .lp[data-has-glyph]:not([data-open]):not([data-collapsing]) > .np-ctl .np-volume input {
+  width: clamp(26px, 2.55cqw, 52px);
+}
+.fullscreen-newtab [data-w=media][data-lyrics-host] .lp[data-has-glyph]:not([data-open]):not([data-collapsing]) > .np-ctl button:not(.play) {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+.fullscreen-newtab [data-w=media][data-lyrics-host] .lp[data-has-glyph]:not([data-open]):not([data-collapsing]) > .np-ctl .play {
+  width: 2.3cqw;
+  height: 2.3cqw;
+}
+
+/* Hide the host rim while the panel floats to avoid drawing it twice. */
+.fullscreen-newtab [data-w=media][data-lyrics=open],
+.fullscreen-newtab [data-w=media][data-lyrics-host]:has(> .lp[data-collapsing]) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.fullscreen-newtab [data-w=media][data-lyrics=open] > .grip,
+.fullscreen-newtab [data-w=media][data-lyrics-host]:has(> .lp[data-collapsing]) > .grip {
+  display: none;
+}
+.fullscreen-newtab [data-w=media][data-lyrics=open]::before,
+.fullscreen-newtab [data-w=media][data-lyrics=open]::after,
+.fullscreen-newtab [data-w=media][data-lyrics-host]:has(> .lp[data-collapsing])::before,
+.fullscreen-newtab [data-w=media][data-lyrics-host]:has(> .lp[data-collapsing])::after {
+  opacity: 0;
+}
+
+.fullscreen-newtab [data-w=media] .lp > .art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fullscreen-newtab [data-w=media] .lp > .art .lp-art-prev {
+  pointer-events: none;
+  animation: lp-fade-out .28s ease-out forwards;
+}
+@keyframes lp-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.fullscreen-newtab [data-w=media] .lp:is([data-open], [data-collapsing]) {
+  --lp-pad-x: clamp(14px, 1.1cqw, 20px);
+  --lp-header-h: 72px;
+  --lp-footer-h: clamp(110px, 8.1cqw, 128px);
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 3;
+}
+.fullscreen-newtab [data-w=media] .lp:is([data-open], [data-collapsing])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: .75px;
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, .44) 0%,
+    rgba(255, 255, 255, .10) 26%,
+    rgba(255, 255, 255, .03) 62%,
+    rgba(255, 255, 255, .16) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Use the collapsed layout while the floating surface shrinks. */
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] {
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  padding: .8cqw .9cqw .7cqw .8cqw;
+  column-gap: .56cqw;
+  row-gap: .55cqw;
+  background: var(--g-bg);
+  -webkit-backdrop-filter: var(--g-filter);
+  backdrop-filter: var(--g-filter);
+  box-shadow: var(--g-shadow);
+}
+.fullscreen-newtab [data-w=media] .lp[data-collapsing]:not([data-has-glyph]) { column-gap: .85cqw; }
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-lyrics {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  margin-inline-end: -.38cqw;
+}
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-ctl .np-volume input {
+  width: clamp(26px, 2.55cqw, 52px);
+}
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-ctl button:not(.play) { width: 1.8cqw; height: 1.8cqw; }
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-ctl .play { width: 2.3cqw; height: 2.3cqw; }
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .art,
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-meta,
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-lyrics,
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-ctl,
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .np-seek {
+  position: relative;
+  z-index: 4;
+}
+.fullscreen-newtab [data-w=media] .lp[data-collapsing] > .lp-body {
+  position: absolute;
+  top: var(--lp-header-h);
+  left: 0;
+  right: 0;
+  bottom: var(--lp-footer-h);
+  padding: 0 var(--lp-pad-x);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fullscreen-newtab [data-w=media] .lp[data-open] {
+  top: calc(-1 * var(--lyrics-rise, 0px));
+  height: var(--lyrics-height, 100%);
+  display: block;
+  padding: 0;
+  background: var(--p-bg);
+  -webkit-backdrop-filter: blur(38px) saturate(185%) brightness(1.0);
+  backdrop-filter: blur(38px) saturate(185%) brightness(1.0);
+  box-shadow: var(--g-shadow), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open]:not([data-has-seek]) {
+  --lp-footer-h: clamp(76px, 5.6cqw, 90px);
+}
+
+.fullscreen-newtab [data-w=media] .lp .lp-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fullscreen-newtab [data-w=media] .lp .lp-ambient-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(56px) saturate(190%) brightness(.92);
+  opacity: .58;
+  will-change: transform;
+  transform: scale(2.2);
+}
+.fullscreen-newtab [data-w=media] .lp canvas.lp-ambient-img[data-baked] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+.fullscreen-newtab [data-w=media] .lp .lp-ambient-a {
+  background-position: 30% 24%;
+  animation: lp-drift-a 40s ease-in-out infinite alternate;
+}
+.fullscreen-newtab [data-w=media] .lp .lp-ambient-b {
+  background-position: 74% 68%;
+  opacity: .48;
+  filter: blur(64px) saturate(185%) brightness(.88);
+  animation: lp-drift-b 44s ease-in-out infinite alternate;
+}
+.fullscreen-newtab [data-w=media] .lp .lp-ambient-fade {
+  opacity: .6;
+  animation: lp-fade-out .32s ease-out forwards;
+}
+@keyframes lp-drift-a {
+  0%   { transform: scale(2.2) translate3d(-10%, -8%, 0) rotate(-6deg); }
+  50%  { transform: scale(2.3) translate3d(7%, -11%, 0) rotate(2deg); }
+  100% { transform: scale(2.22) translate3d(11%, 9%, 0) rotate(8deg); }
+}
+@keyframes lp-drift-b {
+  0%   { transform: scale(2.25) translate3d(11%, 10%, 0) rotate(8deg); }
+  50%  { transform: scale(2.18) translate3d(-8%, 10%, 0) rotate(-2deg); }
+  100% { transform: scale(2.28) translate3d(-11%, -9%, 0) rotate(-8deg); }
+}
+
+/* The darker band under the active line and footer targets 4.5:1 contrast. */
+.fullscreen-newtab [data-w=media] .lp .lp-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 6, 14, .40) 0%,
+    rgba(8, 6, 14, .34) 18%,
+    rgba(8, 6, 14, .54) 34%,
+    rgba(8, 6, 14, .56) 62%,
+    rgba(8, 6, 14, .64) 78%,
+    rgba(8, 6, 14, .74) 100%
+  );
+}
+.fullscreen-newtab [data-w=media] .lp:not([data-has-art]) .lp-ambient-scrim {
+  background:
+    radial-gradient(125% 58% at 18% 0%, color-mix(in srgb, var(--wash) 52%, transparent), transparent 72%),
+    radial-gradient(115% 60% at 88% 100%, color-mix(in srgb, var(--wash) 38%, transparent), transparent 74%),
+    linear-gradient(180deg, rgba(8, 6, 14, .18) 0%, rgba(8, 6, 14, .34) 48%, rgba(8, 6, 14, .54) 100%);
+}
+
+/* Keep the 36×4px handle inside a 24px-high hit area. Reuse the same lyrics button to preserve focus. */
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: 64px;
+  height: 24px;
+  min-width: 64px;
+  min-height: 24px;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  z-index: 6;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics:hover { background: transparent; }
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics:active { transform: none; }
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics .ico {
+  opacity: 0;
+  transform: scale(.55);
+  transition: opacity .22s var(--spring), transform .32s var(--spring);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 4px;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: var(--t4);
+  transition: background .2s var(--spring), width .25s var(--spring);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics:hover::after {
+  background: rgba(255, 255, 255, .44);
+  width: 42px;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-lyrics:focus-visible::after {
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.fullscreen-newtab [data-w=media] .lp[data-open] > .art {
+  position: absolute;
+  top: 20px;
+  left: var(--lp-pad-x);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .42), inset 0 0 0 .75px rgba(255, 255, 255, .2);
+  z-index: 4;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-meta {
+  position: absolute;
+  top: 20px;
+  left: calc(var(--lp-pad-x) + 44px + 12px);
+  right: var(--lp-pad-x);
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 4;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-meta .np-title {
+  font-size: clamp(13.5px, .98cqw, 16px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .28);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-meta .np-sub {
+  margin-top: 2px;
+  font-size: clamp(11.5px, .8cqw, 13px);
+  color: rgba(255, 255, 255, .88);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .28);
+}
+
+.fullscreen-newtab [data-w=media] .lp[data-open] > .lp-body {
+  display: block;
+  position: absolute;
+  top: var(--lp-header-h);
+  left: 0;
+  right: 0;
+  bottom: var(--lp-footer-h);
+  z-index: 2;
+  overflow: hidden;
+  padding: 0 var(--lp-pad-x);
+}
+
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek {
+  position: absolute;
+  left: var(--lp-pad-x);
+  right: var(--lp-pad-x);
+  bottom: clamp(78px, 5.7cqw, 92px);
+  z-index: 4;
+  display: grid;
+  /* Collapse the skip-button columns when the source does not support skipping. */
+  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 0;
+  row-gap: 3px;
+  align-items: center;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-track {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 12px;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-track::before,
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-track i {
+  height: 4px;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-track i {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 75%, #fff), #fff);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-time {
+  font-size: clamp(10.5px, .72cqw, 12px);
+  color: rgba(255, 255, 255, .78);
+  line-height: 1;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-time:first-of-type { grid-column: 1; grid-row: 2; }
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .np-time:last-of-type  { grid-column: 5; grid-row: 2; text-align: right; }
+/* The skip buttons' negative margins cancel their height, so neither the seek row nor the lyrics move. */
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .skip {
+  --lp-skip: clamp(15px, 1.04cqw, 18px);
+  grid-row: 2;
+  align-self: center;
+  width: var(--lp-skip);
+  height: var(--lp-skip);
+  min-width: 0;
+  min-height: 0;
+  margin: calc(var(--lp-skip) / -2) 4px;
+  color: rgba(255, 255, 255, .78);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .skip:first-child { grid-column: 2; }
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .skip:last-child { grid-column: 4; }
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-seek .skip .mi { font-size: clamp(14px, .85cqw, 16px); }
+
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl {
+  position: absolute;
+  left: var(--lp-pad-x);
+  right: var(--lp-pad-x);
+  bottom: 10px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(18px, 1.5cqw, 26px);
+  row-gap: clamp(6px, .55cqw, 10px);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > button {
+  order: 1;
+  width: clamp(32px, 2.25cqw, 38px);
+  height: clamp(32px, 2.25cqw, 38px);
+  color: rgba(255, 255, 255, .92);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > button .ico {
+  font-size: clamp(17px, 1.25cqw, 21px);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > button.play {
+  width: clamp(36px, 2.55cqw, 44px);
+  height: clamp(36px, 2.55cqw, 44px);
+  color: #fff;
+  background: rgba(255, 255, 255, .15);
+  box-shadow: inset 0 0 0 .75px rgba(255, 255, 255, .26), inset 0 .5px 0 rgba(255, 255, 255, .36);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > button.play .ico {
+  font-size: clamp(18px, 1.35cqw, 22px);
+}
+
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume {
+  order: 2;
+  flex: 1 0 100%;
+  margin-inline-end: 0;
+  gap: 8px;
+  color: rgba(255, 255, 255, .78);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume .vol,
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume .vol-icon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+  display: grid;
+  place-items: center;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume .vol .ico,
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume .vol-icon .ico {
+  font-size: 16px;
+  min-width: 16px;
+  clip-path: inset(0 44% 0 0);
+  transform: translateX(2px);
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, .78);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8 10c0-.6.5-1.1 1.1-1.1h2.4l4-3.3c.5-.4 1.2-.05 1.2.6v11.6c0 .65-.7 1-1.2.6l-4-3.3H4.9c-.6 0-1.1-.5-1.1-1.1z' fill='%23000'/%3E%3Cpath d='M15.6 9.3a3.8 3.8 0 0 1 0 5.4M18.2 6.9a7.3 7.3 0 0 1 0 10.2' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8 10c0-.6.5-1.1 1.1-1.1h2.4l4-3.3c.5-.4 1.2-.05 1.2.6v11.6c0 .65-.7 1-1.2.6l-4-3.3H4.9c-.6 0-1.1-.5-1.1-1.1z' fill='%23000'/%3E%3Cpath d='M15.6 9.3a3.8 3.8 0 0 1 0 5.4M18.2 6.9a7.3 7.3 0 0 1 0 10.2' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 16px;
+  background: transparent;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .9) var(--lp-vol, 72%), rgba(255, 255, 255, .22) var(--lp-vol, 72%));
+}
+.fullscreen-newtab [data-w=media] .lp[data-open] > .np-ctl > .np-volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+
+.fullscreen-newtab .vp[data-reduce] [data-w=media] .lp .lp-ambient-a,
+.fullscreen-newtab .vp[data-reduce] [data-w=media] .lp .lp-ambient-b {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-newtab [data-w=media] .lp .lp-ambient-a,
+  .fullscreen-newtab [data-w=media] .lp .lp-ambient-b {
+    animation: none !important;
+  }
+}
+.fullscreen-newtab [data-w=media] .lp:is([data-open], [data-collapsing]) > .np-pin {
+  top: calc(20px + 22px - max(.775cqw, 9px));
+  right: calc(var(--lp-pad-x) - 4px);
+  z-index: 9;
+}
+.fullscreen-newtab [data-w=media] .lp[data-open]:has(> .np-pin) > .np-meta {
+  right: calc(var(--lp-pad-x) + max(1.55cqw, 18px) + 6px);
+}

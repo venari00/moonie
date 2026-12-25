@@ -1,0 +1,156 @@
+/* The compact and classic layouts share one player. */
+.sleeve,#lyrics,#panel svg{display:none}
+:host([data-player]) #dock{
+  --ink:#fffdfb;--secondary:rgba(255,251,250,.72);--groove:#fffbfa38;
+  --spring:cubic-bezier(.22,1,.36,1);
+  font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;
+  color:var(--ink);container-type:inline-size;
+}
+:host([data-player]) #panel{
+  inset:0;width:100%!important;height:100%;overflow:hidden;
+  border:0;border-radius:21px;isolation:isolate;
+  background:linear-gradient(147deg,#26252b,#19191d 89%)!important;
+  box-shadow:0 7px 15px -5px #0a081339,0 2px 5px -2px #10091942;
+  transform-origin:calc(100% + 48px) 50%;
+  transform:translateX(12px) scale(.8);
+  transition:transform .23s cubic-bezier(.36,.04,.45,1)!important;
+}
+:host([data-player]) #dock.expanded #panel{transform:none;transition:transform .42s var(--spring)!important}
+:host([data-player][data-reveal]) #panel{transform:none;transition:none!important}
+:host([data-player]) .sleeve{
+  position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;
+  transition:opacity .42s var(--spring);z-index:-2;
+  mask:linear-gradient(100deg,#000,#0008 46%,#0001)
+}
+:host([data-player]) .sleeve[data-ready]{opacity:.51}
+:host([data-player]) #panel::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(120deg,#1412160c,#14131652 37%,#18171a14);
+}
+:host([data-player]) #panel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ffffff20,inset 0 1px #ffffff12;
+}
+:host([data-player]) .contents{
+  inset:11px 16px 11px 12px;height:auto;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:40px 22px;
+  align-content:center;opacity:1;transition:none;
+}
+:host([data-player]) .row{display:contents}
+:host([data-player]) .identity{gap:13px;height:40px;min-width:0;grid-column:1;grid-row:1}
+:host([data-player]) .art{
+  width:60px;height:60px;display:grid;place-items:center;border-radius:12px;
+  transform:translateY(11px);color:var(--secondary);background:#ffffff0f;
+  box-shadow:0 2px 7px -1px #0c051d4a,inset 0 0 0 .8px #ffffff21;
+}
+:host([data-player]) .art img{z-index:1}
+:host([data-player]) .title{font-size:15px;font-weight:640;letter-spacing:-.021em;line-height:20px}
+:host([data-player]) .title.scrolling{mask:linear-gradient(to left,transparent,#000 13px)}
+:host([data-player]) #source{
+  font-size:12px;font-weight:430;letter-spacing:-.006em;margin-top:1px;
+  color:var(--secondary);line-height:16px;
+}
+:host([data-player]) #source:enabled{padding-right:15px;position:relative}
+:host([data-player]) #source:enabled::after{
+  content:"";position:absolute;right:3px;top:4px;width:5px;height:5px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)
+}
+:host([data-player]) #source:enabled:hover{color:#fff}
+:host([data-player]) #panel svg{display:block;width:19px;height:19px;pointer-events:none}
+:host([data-player]) .mi,
+:host([data-player]) #panel[data-playing] .go,
+:host([data-player]) #panel:not([data-playing]) .stop,
+:host([data-player]) #panel[data-muted] .sound,
+:host([data-player]) #panel:not([data-muted]) .silent,
+:host([data-player]) #panel:not([data-jump]) :is([data-action=backward],[data-action=forward]){display:none}
+:host([data-player]) [data-action=next] svg{transform:scaleX(-1);transform-origin:center}
+:host([data-player]) #panel :is([data-action=backward],[data-action=forward]) svg{width:22px;height:22px}
+:host([data-player]) #lyrics{
+  display:grid;position:absolute;right:-6px;top:calc(50% - 26px);width:30px;height:30px;
+  color:var(--secondary);transition:transform .21s var(--spring),background .18s,color .18s;
+}
+:host([data-player]) #panel #lyrics svg{width:19px;height:19px}
+:host([data-player]) #lyrics[hidden]{display:none}
+:host([data-player]) #lyrics:hover{color:#fff;transform:scale(1.12);background:#ffffff16}
+:host([data-player]) #lyrics:active{transform:scale(.91)}
+:host([data-player]) #lyrics[data-on]{color:var(--ink);background:#ffffff1f}
+:host([data-player]) .controls{
+  grid-row:1;grid-column:2;justify-self:end;height:40px;gap:6px;margin:0 32px 0 8px;
+}
+:host([data-player]) .controls button{width:30px;height:32px}
+:host([data-player]) #panel[data-jump] .controls{gap:4px}
+:host([data-player]) .controls #play{
+  width:35px;height:35px;background:var(--ink);color:#201d23;margin:0 2px;
+  box-shadow:0 2px 4px #100b1a21;
+}
+:host([data-player]) #play svg{width:20px;height:20px}
+:host([data-player]) .volume{
+  grid-row:2;grid-column:2;align-self:center;height:22px;padding:0;margin:0;gap:4px;color:var(--secondary);
+}
+:host([data-player]) #mute{width:23px;height:22px}
+:host([data-player]) #mute svg{width:15px;height:15px}
+:host([data-player]) .seekrow{
+  position:static;grid-row:2;grid-column:1 / -1;margin:0 110px 0 73px;gap:8px;height:22px;
+  font:480 10.5px/1 "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--secondary);font-variant-numeric:tabular-nums;
+}
+:host([data-player]) #volume,:host([data-player]) #seek{
+  appearance:none;width:65px;height:22px;cursor:pointer;min-width:0;
+  margin:0;border:0;border-radius:0;background:none;display:flex;align-items:center;
+}
+:host([data-player]) #volume{--progress:var(--fill,0%)}
+:host([data-player]) input:disabled{cursor:default}
+:host([data-player]) input::-webkit-slider-runnable-track{
+  height:3px;background:linear-gradient(90deg,var(--ink) 0 var(--progress),var(--groove) var(--progress));border-radius:4px
+}
+:host([data-player]) input::-webkit-slider-thumb,:host([data-player]) #seek::-webkit-slider-thumb{
+  appearance:none;border:0;border-radius:50%;background:var(--ink);width:9px;height:9px;
+  margin-top:-3px;box-shadow:0 1px 4px #0d021b44;opacity:0;transition:opacity .15s,transform .17s;
+}
+:host([data-player]) input:enabled:is(:hover,:active,:focus-visible)::-webkit-slider-thumb,
+:host([data-player]) #seek:enabled:is(:hover,:active,:focus-visible)::-webkit-slider-thumb{opacity:1}
+:host([data-player]) input:active::-webkit-slider-thumb{transform:scale(1.23)}
+:host([data-player]) button[data-action]{transition:transform .22s var(--spring),background .17s,color .17s}
+:host([data-player]) button[data-action]:enabled:hover{background:#ffffff17;color:#fff;transform:scale(1.07)}
+:host([data-player]) button[data-action]:enabled:active{transform:scale(.91)}
+:host([data-player]) :is(input,button):focus-visible{outline:1.5px solid #fff;outline-offset:2px}
+:host([data-player]) #dock.empty :is(.volume,.controls,.seekrow){display:none}
+:host([data-player]) #dock.empty .contents{display:flex;align-items:center}
+:host([data-player]) #dock.empty .identity{width:100%;padding-right:31px}
+:host([data-player]) #dock.empty #lyrics{top:calc(50% - 15px)}
+:host([data-player]) #dock.empty .art{width:46px;height:46px;transform:none}
+@container(max-width:380px){
+  :host([data-player]) .contents{left:10px;right:12px}
+  :host([data-player]) .identity{gap:10px}
+  :host([data-player]) .art{width:50px;height:50px}
+  :host([data-player]) .controls,:host([data-player]) #panel[data-jump] .controls{gap:2px;margin-right:26px}
+  :host([data-player]) .controls button{width:26px}
+  :host([data-player]) .seekrow{margin:0 90px 0 60px;gap:6px}
+  :host([data-player]) #volume{width:49px}
+}
+@container(max-width:338px){
+  :host([data-player]) .contents{top:6px;bottom:6px;grid-template-rows:41px 22px 35px}
+  :host([data-player]) .art{width:36px;height:36px;border-radius:8px;transform:none}
+  :host([data-player]) .identity{grid-column:1 / -1;padding-right:114px;height:39px}
+  :host([data-player]) .seekrow{margin:0 3px}
+  :host([data-player]) .controls,:host([data-player]) #panel[data-jump] .controls{grid-row:3;grid-column:1 / -1;gap:8px;justify-self:center;height:35px;margin:0}
+  :host([data-player]) .volume{grid-row:1;margin-right:30px}
+  :host([data-player]) #lyrics{top:calc(50% - 43px)}
+}
+@container(max-width:270px){
+  :host([data-player]) .identity{padding-right:88px;gap:7px}
+  :host([data-player]) #volume{width:36px}
+  :host([data-player]) .volume{margin-right:25px;gap:0}
+  :host([data-player]) .controls,:host([data-player]) #panel[data-jump] .controls{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  :host([data-player]) #dock #panel,:host([data-player]) #dock *{transition:none!important}
+}
+:host([data-player][data-motion=reduced]) #dock #panel,:host([data-player][data-motion=reduced]) #dock *{transition:none!important}
+
+:host([data-player]) .identity,:host([data-player]) #panel{cursor:pointer}
+:host([data-player]) #source:disabled{pointer-events:none}
+:host([data-player]) :is(.controls,.volume,.seekrow){cursor:default}
+:host([data-player]) .art{transition:transform .22s var(--spring),filter .22s}
+:host([data-player]) .art:hover{filter:brightness(1.09)}
+:host([data-player]) .art:active{scale:.95}
+:host([data-player]) .art:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

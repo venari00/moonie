@@ -1,0 +1,39 @@
+/* Scale the whole tile only when the available height would clip the second lyric line. */
+#presenter .vp{
+  position:absolute;inset:auto 0 0 auto;width:var(--dock-screen);height:100%;
+  zoom:var(--dock-fit,1);
+  overflow:visible;pointer-events:none;background:transparent;isolation:isolate;
+}
+#presenter .dock-motion{
+  position:absolute;right:calc(86px / var(--dock-fit,1));bottom:calc(19px / var(--dock-fit,1));width:24.5cqw;
+  transform-origin:calc(100% + 48px) calc(100% - 45px);
+  opacity:0;pointer-events:none;
+}
+#presenter .dock-motion:not([data-show]) *{pointer-events:none!important}
+#presenter .dock-position{
+  position:relative;inset:auto;width:100%;pointer-events:none;
+}
+#presenter .amb-in{pointer-events:none}
+#presenter .wd{animation:none;cursor:default}
+#presenter .wd .art{cursor:pointer}
+/* Resolve the font relative to the packaged dock, not the site root. */
+#presenter .np-seek .skip .mi{font-family:MediaIcons}
+#presenter .dock-motion[data-show]:not([inert]) .wd{pointer-events:auto}
+#presenter .dock-motion[inert] *{pointer-events:none!important}
+#presenter .dock-position::before{
+  /* The transparent desktop window has no wallpaper layer to sample. */
+  content:"";position:absolute;inset:auto 0 0;height:100%;border-radius:1.45cqw;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--base) 72%,var(--c3)),var(--base));
+  transition:height .52s var(--spring);
+}
+#presenter .dock-position:has(.lp[data-open])::before{height:var(--dock-height)}
+#presenter [data-reduce] *{animation:none!important;transition:none!important}
+@media(max-width:455px){#presenter .dock-motion{right:13px;bottom:calc(122px / var(--dock-fit,1));width:min(24.5cqw,calc(100vw - 26px))}}
+#presenter .vp[data-moonie] .dock-position:not(:has(.lp[data-open])){visibility:hidden}
+/* Keep the underlay and two preblurred canvases still between track changes. Seek progress alone does not
+   require repainting the tile. */
+#presenter .wd[data-w=media] .lp[data-open]{backdrop-filter:none}
+#presenter .lp-ambient-a,#presenter .lp-ambient-b{
+  animation:none;will-change:auto;
+}
+#presenter .lp[data-open] .np-track i{transition:scale .25s var(--spring)}
